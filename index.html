@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Happy Birthday Tbright! 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#001f4d,#0044cc,#0099ff);
+    position:relative;
+}
+
+/* Animated stars */
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+/* Birthday Card */
+.card{
+    z-index:10;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 0 50px rgba(255,255,255,.2);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+h1{
+    font-size:4rem;
+    color:white;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #00bfff,
+        0 0 40px #00bfff;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+.subtitle{
+    color:white;
+    margin-top:10px;
+    font-size:1.2rem;
+    opacity:.9;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#00bfff,#007bff);
+    box-shadow:0 0 25px rgba(0,191,255,.6);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(0,191,255,1);
+}
+
+#message{
+    margin-top:20px;
+    color:white;
+    font-size:1.3rem;
+    opacity:0;
+    transition:1s;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<div class="card">
+    <h1>🎉 Happy Birthday Tbright! 🎉</h1>
+    <div class="subtitle">
+        Wishing you an amazing year full of happiness,
+        success, and unforgettable memories unc! ✨
+    </div>
+
+    <button onclick="celebrate()">
+        🎁 Open Birthday Surprise
+    </button>
+
+    <div id="message">
+        🎂 Hope your day is as awesome as you are Mr. 28! 🎂
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+/* Stars */
+for(let i=0;i<150;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    const size=Math.random()*3+1;
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(star);
+}
+
+/* Fireworks */
+let particles=[];
+
+function createFirework(x,y){
+    for(let i=0;i<120;i++){
+        particles.push({
+            x,
+            y,
+            vx:(Math.random()-0.5)*12,
+            vy:(Math.random()-0.5)*12,
+            life:100,
+            color:`hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,index)=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+
+        p.vy+=0.03;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.fillStyle=p.color;
+        ctx.shadowBlur=20;
+        ctx.shadowColor=p.color;
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life<=0){
+            particles.splice(index,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+function celebrate(){
+
+    document.getElementById("message").style.opacity=1;
+
+    for(let i=0;i<15;i++){
+        setTimeout(()=>{
+            createFirework(
+                Math.random()*canvas.width,
+                Math.random()*canvas.height*0.6
+            );
+        },i*250);
+    }
+}
+
+/* Auto fireworks */
+setInterval(()=>{
+    createFirework(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*0.5
+    );
+},2500);
+</script>
+
+</body>
+</html>
